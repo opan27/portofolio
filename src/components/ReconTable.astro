@@ -1,0 +1,147 @@
+---
+// Tabel rekonsiliasi (PRD §4.2). Data CONTOH, selalu bertulisan "Sample data".
+import { reconciliation as r, fmt } from '../data/hero';
+
+const systemTotal = r.rows.reduce((s, x) => s + x.system, 0);
+const partnerTotal = r.rows.reduce((s, x) => s + (x.partner ?? 0), 0);
+const align = ['left', 'right', 'right', 'left'];
+---
+
+<div class="recon" data-recon data-system={systemTotal} data-partner={partnerTotal}>
+  <div class="wrap">
+    <table class="t">
+      <thead>
+        <tr>{r.headers.map((h, i) => <th scope="col" class={`c${i} ${align[i]}`}>{h}</th>)}</tr>
+      </thead>
+      <tbody>
+        {
+          r.rows.map((row) => (
+            <tr data-row={row.fix ? row.id : undefined} data-fixed-partner={row.fix?.partner} data-cause={row.fix?.cause} data-delta={row.fix ? row.fix.partner - (row.partner ?? 0) : undefined}>
+              <th scope="row" class="left">{row.id}</th>
+              <td class="right">{fmt(row.system)}</td>
+              <td class="right" data-partner-cell>{row.partner === null ? r.missing : fmt(row.partner)}</td>
+              <td>
+                {row.fix ? (
+                  <>
+                    <button type="button" class="investigate" aria-label={`${r.investigate} ${row.id}`}>{r.investigate}</button>
+                    <strong hidden>{r.matched}</strong>
+                  </>
+                ) : (
+                  r.matched
+                )}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" class="left">{r.total}</th>
+          <td class="right">{fmt(systemTotal)}</td>
+          <td class="right" data-total>{fmt(partnerTotal)}</td>
+          <td data-diff>{r.offBy + fmt(systemTotal - partnerTotal)}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <div class="foot">
+    <p aria-live="polite" data-note data-one-more={r.oneMore} data-all-done={r.allDone}>{r.startNote}</p>
+    <button type="button" class="reset" data-reset hidden>{r.reset}</button>
+  </div>
+</div>
+
+<script>
+  import '../scripts/reconciliation';
+</script>
+
+<style>
+  .wrap {
+    overflow-x: auto;
+    border: var(--line) solid var(--ink);
+    border-radius: var(--r-card);
+  }
+  .t {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: clip;
+    font-variant-numeric: tabular-nums;
+  }
+  .t tbody tr:nth-child(odd) > * {
+    background: var(--mint);
+  }
+  .t th,
+  .t td {
+    padding: 0 16px;
+    height: 52px;
+    font-size: var(--fs-small);
+  }
+  .t thead th {
+    font-weight: 600;
+  }
+  .t tbody th {
+    font-weight: 400;
+  }
+  .t tfoot > tr > * {
+    font-weight: 700;
+    border-top: 1px solid var(--ink);
+  }
+  .c0 { width: 24%; }
+  .c1, .c2 { width: 23%; }
+  .c3 { width: 30%; }
+  .left { text-align: left; }
+  .right { text-align: right; }
+  .investigate {
+    font: inherit;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--orange);
+    border: 0;
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 0 16px;
+    cursor: pointer;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 64px;
+    padding-top: 10px;
+  }
+  .foot p {
+    margin: 0;
+    flex: 1 1 300px;
+    font-size: var(--fs-small);
+  }
+  .reset {
+    font: inherit;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--blue);
+    background: none;
+    border: 0;
+    min-height: 44px;
+    padding: 0;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .reset[hidden] {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .t {
+      table-layout: fixed;
+    }
+    .t th,
+    .t td {
+      padding: 0 4px;
+      font-size: 13px;
+    }
+    .investigate {
+      padding: 0 8px;
+    }
+  }
+</style>

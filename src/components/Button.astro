@@ -1,0 +1,45 @@
+---
+// Tombol berupa link. primary = biru isi putih, secondary = garis ink 2 px.
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  download?: boolean;
+}
+const { href, variant = 'secondary', download = false } = Astro.props;
+---
+
+<a href={href} class:list={['btn', variant]} download={download || undefined}><slot /></a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--r-btn);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .primary {
+    padding: 11px 22px;
+    border: var(--line) solid var(--blue);
+    background: var(--blue);
+    color: var(--white);
+  }
+  .primary:hover {
+    background: var(--link-hover);
+    border-color: var(--link-hover);
+    color: var(--white);
+  }
+  .secondary {
+    padding: 11px 20px;
+    border: var(--line) solid var(--ink);
+    color: var(--ink);
+  }
+  .secondary:hover {
+    background: var(--ink);
+    color: var(--white);
+  }
+</style>

@@ -1,5 +1,97 @@
 ---
-// Placeholder, diisi di T-12.
+// Hero: nama, tagline, foto, intro, tombol, dan tabel rekonsiliasi (PRD §4.2, CONTENT §2).
+import Button from '../components/Button.astro';
+import HeroVisual from '../components/HeroVisual.astro';
+import ReconTable from '../components/ReconTable.astro';
+import { hero } from '../data/hero';
+import { site } from '../data/site';
 ---
 
-<section id="top"></section>
+<section id="top" class="container hero">
+  <div class="head">
+    <div class="name">
+      <h1>{hero.name}</h1>
+      <p class="tagline">{hero.tagline}</p>
+    </div>
+    <HeroVisual />
+  </div>
+  <div class="body">
+    <div class="intro">
+      <p class="lead">{hero.intro}</p>
+      <p class="table-intro">{hero.tableIntro}</p>
+      <div class="buttons">
+        <Button href="#projects" variant="primary">{hero.buttons.explore}</Button>
+        <Button href={site.cv} download>{hero.buttons.cv}</Button>
+        <Button href={site.github}>{hero.buttons.github}</Button>
+      </div>
+    </div>
+    <div class="table">
+      <ReconTable />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: clamp(36px, 3.2vw, 42px);
+    padding-bottom: var(--section-gap);
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 32px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+  .name {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+  h1 {
+    margin: 0 0 20px;
+    font-size: var(--fs-h1);
+    line-height: 0.95;
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.035em;
+  }
+  .tagline {
+    margin: 0;
+    font-size: var(--fs-tagline);
+    line-height: 1.2;
+    font-weight: 500;
+  }
+  .body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 64px;
+    align-items: flex-start;
+  }
+  .intro {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .lead {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 500;
+  }
+  .table-intro {
+    margin: 0;
+    max-width: 44ch;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .table {
+    flex: 2 1 560px;
+    min-width: 0;
+  }
+</style>
