@@ -1,5 +1,52 @@
 ---
-// Placeholder, diisi di T-13.
+// About: latar ink, judul kiri, tiga paragraf kanan (CONTENT §3).
+import { about } from '../data/site';
 ---
 
-<section id="about"></section>
+<section id="about" class="about">
+  <div class="container inner">
+    <h2 class="h2">{about.title}</h2>
+    <div class="text">
+      {about.paragraphs.map((p) => <p>{p}</p>)}
+      <p>{about.example.before}<a href={about.example.link.href}>{about.example.link.text}</a>{about.example.after}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .inner {
+    padding-top: clamp(48px, 5vw, 64px);
+    padding-bottom: clamp(48px, 5vw, 64px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+  }
+  .h2 {
+    flex: 1 1 280px;
+  }
+  .text {
+    flex: 1.3 1 400px;
+    min-width: 0;
+  }
+  p {
+    margin: 0 0 18px;
+    max-width: 60ch;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+  a {
+    color: var(--yellow);
+    font-weight: 600;
+  }
+  a:hover {
+    color: var(--white);
+  }
+  a:focus-visible {
+    outline-color: var(--yellow);
+  }
+</style>

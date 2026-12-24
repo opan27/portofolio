@@ -1,5 +1,95 @@
 ---
-// Placeholder, diisi di T-13.
+// Panel ink: cara menangani transaksi suspect dalam 4 langkah (CONTENT §6).
+import { stuckPayment as sp } from '../data/experience';
 ---
 
-<section id="stuck-payment"></section>
+<section id="stuck-payment" class="container stuck">
+  <div class="panel">
+    <div class="head">
+      <h2 class="h2">{sp.title}</h2>
+      <p>{sp.intro}</p>
+    </div>
+    <ol>
+      {
+        sp.steps.map((s, i) => (
+          <li>
+            <span aria-hidden="true" class:list={['num', { last: i === sp.steps.length - 1 }]}>{i + 1}</span>
+            <div class="step">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .stuck {
+    padding-bottom: var(--section-gap);
+  }
+  .panel {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: var(--r-panel);
+    padding: clamp(26px, 5vw, 60px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px 64px;
+  }
+  .head {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+  .head .h2 {
+    margin-bottom: 18px;
+  }
+  .head p {
+    margin: 0;
+    max-width: 44ch;
+  }
+  ol {
+    flex: 1.5 1 420px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    gap: 20px;
+    padding-bottom: 28px;
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  .num {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    background: var(--mint-2);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .num.last {
+    background: var(--yellow);
+  }
+  .step {
+    min-width: 0;
+    padding-top: 7px;
+  }
+  h3 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .step p {
+    margin: 0;
+    max-width: 58ch;
+  }
+</style>

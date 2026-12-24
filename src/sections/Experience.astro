@@ -1,5 +1,51 @@
 ---
-// Placeholder, diisi di T-13.
+// Experience: nama perusahaan di kiri, daftar tugas di kanan (CONTENT §6).
+import { experience } from '../data/experience';
 ---
 
-<section id="experience"></section>
+<section id="experience" class="container exp">
+  <h2 class="h2">{experience.title}</h2>
+  {
+    experience.jobs.map((job) => (
+      <article>
+        <div class="who">
+          <h3>{job.company}</h3>
+          <p>{job.role}</p>
+          <p>{job.period}</p>
+        </div>
+        <div class="what">
+          <ul class="list">{job.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .exp {
+    padding-bottom: 40px;
+  }
+  article {
+    border-top: var(--line-section) solid var(--ink);
+    padding: 28px 0 56px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 64px;
+  }
+  .who {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+  h3 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  .who p {
+    margin: 0;
+  }
+  .what {
+    flex: 2 1 420px;
+    min-width: 0;
+  }
+</style>

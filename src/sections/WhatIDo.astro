@@ -1,5 +1,39 @@
 ---
-// Placeholder, diisi di T-13.
+// What I do: tiga kolom daftar butir (CONTENT §5). Wajib ada, jangan digabung ke Skills.
+import { whatIDo } from '../data/whatIDo';
 ---
 
-<section id="what-i-do"></section>
+<section id="what-i-do" class="container what">
+  <h2 class="h2">{whatIDo.title}</h2>
+  <div class="cols">
+    {
+      whatIDo.groups.map((g) => (
+        <div class="col">
+          <h3>{g.title}</h3>
+          <ul class="list">{g.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .what {
+    padding-top: var(--section-gap);
+    padding-bottom: var(--section-gap);
+  }
+  .cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 56px;
+  }
+  .col {
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+  h3 {
+    margin: 0 0 14px;
+    font-size: 22px;
+    line-height: 1.25;
+  }
+</style>

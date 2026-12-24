@@ -1,5 +1,141 @@
 ---
-// Placeholder, diisi di T-13.
+// Journey: lima tangga naik, yang terakhir terpilih saat halaman dibuka (PRD §4.3).
+import { journey, journeyIntro } from '../data/journey';
+
+const start = journey.length - 1;
+const now = journey[start]!;
 ---
 
-<section id="journey"></section>
+<section id="journey" class="container journey">
+  <h2 class="h2 title">{journeyIntro.title}</h2>
+  <p class="intro">{journeyIntro.text}</p>
+  <div class="steps" data-journey>
+    {
+      journey.map((j, i) => (
+        <button
+          type="button"
+          class="step"
+          aria-pressed={i === start ? 'true' : 'false'}
+          data-role={j.role}
+          data-when={j.when}
+          data-text={j.text}
+          style={`--h: ${176 + i * 44}px; --bg: ${j.bg}; --fg: ${j.fg}`}
+        >
+          <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d={j.icon} />
+          </svg>
+          <span class="label">
+            <span class="years">{j.years}</span>
+            <strong class="role">{j.role}</strong>
+            <span class="co">{j.company}</span>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+  <div class="detail" aria-live="polite" data-journey-detail>
+    <div class="who"><strong data-d="role">{now.role}</strong><span data-d="when">{now.when}</span></div>
+    <p data-d="text">{now.text}</p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/journey';
+</script>
+
+<style>
+  .journey {
+    padding-top: var(--section-gap);
+  }
+  .title {
+    margin-bottom: 14px;
+    max-width: 18ch;
+  }
+  .intro {
+    margin: 0 0 clamp(24px, 3.2vw, 40px);
+    max-width: 56ch;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    height: var(--h);
+    padding: 18px;
+    border: 0;
+    border-radius: var(--r-card-lg);
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .step[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 3px var(--white),
+      0 0 0 6px var(--ink);
+  }
+  .step svg {
+    flex: none;
+  }
+  .label {
+    min-width: 0;
+  }
+  .years,
+  .co {
+    display: block;
+    font-size: var(--fs-small);
+  }
+  .role {
+    display: block;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  .co {
+    line-height: 1.35;
+    margin-top: 4px;
+  }
+  .detail {
+    margin-top: 22px;
+    border: var(--line) solid var(--ink);
+    border-radius: var(--r-card-lg);
+    padding: clamp(20px, 3vw, 30px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 48px;
+  }
+  .who {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+  .who strong {
+    display: block;
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .detail p {
+    margin: 0;
+    flex: 2.2 1 400px;
+    min-width: 0;
+  }
+  @media (max-width: 760px) {
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .step {
+      flex-direction: row-reverse;
+      align-items: center;
+      height: auto;
+      padding: 14px 18px;
+    }
+  }
+</style>
