@@ -1,4 +1,6 @@
 // Pendidikan dan kegiatan mengajar, dari docs/CONTENT.md §9.
+import { asset } from './site';
+
 export const education = {
   title: 'Education',
   schools: [
@@ -25,7 +27,7 @@ export const education = {
     },
     // Foto sudah dipotong, tanpa muka siswa.
     photo: {
-      src: '/images/mengajar-devops.webp',
+      src: asset('/images/mengajar-devops.webp'),
       alt: 'Muhammad Taufan presenting in a classroom, next to a slide about virtual machines',
     },
   },

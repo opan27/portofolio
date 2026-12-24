@@ -2,10 +2,16 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Repo opan27.github.io dilayani di root, jadi base tetap '/'.
+// Repo `portofolio` dilayani di https://opan27.github.io/portofolio/, jadi semua path memakai base ini.
 // `site` wajib untuk sitemap, canonical, dan URL gambar Open Graph.
 export default defineConfig({
   site: 'https://opan27.github.io',
-  base: '/',
-  integrations: [sitemap({ filter: (page) => !page.includes('404') })],
+  base: '/portofolio',
+  integrations: [
+    sitemap({
+      // Dengan base, Astro memberi halaman utama dua kali (/portofolio dan /portofolio/).
+      // Simpan yang berakhiran / (sama dengan canonical) dan buang halaman 404.
+      filter: (page) => page.endsWith('/') && !page.includes('404'),
+    }),
+  ],
 });

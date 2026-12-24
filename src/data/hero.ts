@@ -1,5 +1,7 @@
 // Hero dan tabel rekonsiliasi, dari docs/CONTENT.md §2.
 // Tabel ini DATA CONTOH, bukan data kantor. Tulisan "Sample data" wajib tetap ada.
+import { asset } from './site';
+
 export const hero = {
   name: 'Muhammad Taufan',
   tagline: 'Tech Enthusiast',
@@ -8,7 +10,7 @@ export const hero = {
   tableIntro: 'Part of my job is finding out why something does not add up. Try it yourself in this table.',
   buttons: { explore: 'Explore my work', cv: 'Download CV', github: 'GitHub' },
   photo: {
-    src: '/images/taufan.webp',
+    src: asset('/images/taufan.webp'),
     alt: 'Muhammad Taufan, wearing glasses and a black T-shirt',
   },
 } as const;

@@ -1,3 +1,7 @@
+// Path file di public/ harus diawali base (/portofolio). Pakai asset('/images/x.webp').
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const asset = (path: string) => `${base}${path}`;
+
 // Metadata, navigasi, About, Contact, dan halaman 404, dari docs/CONTENT.md §0, §1, §3, §10, §11.
 export const site = {
   title: 'Muhammad Taufan, IT Operations',
@@ -6,7 +10,7 @@ export const site = {
   email: 'opancoganjp1@gmail.com',
   linkedin: 'https://www.linkedin.com/in/muhammad-taufan-1797a7237',
   github: 'https://github.com/opan27',
-  cv: '/cv/CV-Muhammad-Taufan-EN.pdf',
+  cv: asset('/cv/CV-Muhammad-Taufan-EN.pdf'),
   // Alt gambar Open Graph = alt foto hero (CONTENT §2)
   ogImageAlt: 'Muhammad Taufan, wearing glasses and a black T-shirt',
 } as const;

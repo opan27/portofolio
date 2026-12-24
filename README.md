@@ -2,7 +2,7 @@
 
 Personal portfolio of **Muhammad Taufan**: IT operations at a fintech company, going deeper into cloud and DevOps.
 
-A single static page built with [Astro](https://astro.build), deployed to GitHub Pages at `https://opan27.github.io` by GitHub Actions.
+A single static page built with [Astro](https://astro.build), deployed to GitHub Pages at https://opan27.github.io/portofolio/ by GitHub Actions.
 
 ## Stack
 

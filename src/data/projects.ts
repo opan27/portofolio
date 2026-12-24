@@ -1,5 +1,7 @@
 // NutriScan dan Dompi, dari docs/CONTENT.md §7.
 // Dompi sengaja TANPA link kode sampai Taufan memberi link repo-nya.
+import { asset } from './site';
+
 export interface Screen {
   src: string;
   alt: string;
@@ -28,12 +30,12 @@ export const nutriscan = {
   ],
   screensLabel: 'NutriScan screens',
   screens: [
-    { src: '/images/nutriscan-home.webp', alt: 'NutriScan home screen with daily calories and quick menu' },
+    { src: asset('/images/nutriscan-home.webp'), alt: 'NutriScan home screen with daily calories and quick menu' },
     {
-      src: '/images/nutriscan-hasil.webp',
+      src: asset('/images/nutriscan-hasil.webp'),
       alt: 'NutriScan scan result: one apple and two oranges detected, with nutrition values',
     },
-    { src: '/images/nutriscan-log.webp', alt: 'NutriScan form for logging a meal by portion in grams' },
+    { src: asset('/images/nutriscan-log.webp'), alt: 'NutriScan form for logging a meal by portion in grams' },
   ] as Screen[],
   containers: {
     title: 'Runs as separate containers with Docker Compose',
@@ -54,8 +56,8 @@ export const nutriscan = {
     note: 'Publication expected in January 2027',
   },
   video: {
-    src: '/media/nutriscan-demo.mp4',
-    poster: '/media/nutriscan-demo-poster.jpg',
+    src: asset('/media/nutriscan-demo.mp4'),
+    poster: asset('/media/nutriscan-demo-poster.jpg'),
     label: 'NutriScan demo: a photo of rice and fried tofu, both foods detected, then their nutrition values',
   },
   story: {
@@ -74,8 +76,8 @@ export const dompi = {
   mascotLabel: 'Dompi, the app mascot, waving',
   screensLabel: 'Dompi screens',
   screens: [
-    { src: '/images/dompi-beranda.webp', alt: 'Dompi home screen with balance, budget, and recent transactions' },
-    { src: '/images/dompi-struk.webp', alt: 'Dompi receipt review screen listing scanned items' },
-    { src: '/images/dompi-statistik.webp', alt: 'Dompi statistics screen with monthly spending' },
+    { src: asset('/images/dompi-beranda.webp'), alt: 'Dompi home screen with balance, budget, and recent transactions' },
+    { src: asset('/images/dompi-struk.webp'), alt: 'Dompi receipt review screen listing scanned items' },
+    { src: asset('/images/dompi-statistik.webp'), alt: 'Dompi statistics screen with monthly spending' },
   ] as Screen[],
 } as const;
