@@ -8,3 +8,8 @@ dist/
 Thumbs.db
 .claude/settings.local.json
 CATATAN-PRIBADI.md
+
+# File kerja: tetap di laptop, tidak ikut ke GitHub
+CLAUDE.md
+.claude/
+docs/
