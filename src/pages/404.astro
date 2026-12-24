@@ -5,7 +5,7 @@ import Button from '../components/Button.astro';
 import { notFound, site } from '../data/site';
 ---
 
-<Base title={`${notFound.title} | ${site.title}`}>
+<Base title={`${notFound.title} | ${site.title}`} noindex>
   <main class="container nf">
     <h1>{notFound.title}</h1>
     <p>{notFound.text}</p>

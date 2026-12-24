@@ -7,6 +7,8 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/muhammad-taufan-1797a7237',
   github: 'https://github.com/opan27',
   cv: '/cv/CV-Muhammad-Taufan-EN.pdf',
+  // Alt gambar Open Graph = alt foto hero (CONTENT §2)
+  ogImageAlt: 'Muhammad Taufan, wearing glasses and a black T-shirt',
 } as const;
 
 export const nav = {
