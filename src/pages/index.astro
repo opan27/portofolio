@@ -1,7 +1,31 @@
 ---
+// Menyusun section sesuai urutan PRD §4. Markup tiap section ada di src/sections/.
 import Base from '../layouts/Base.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../sections/Hero.astro';
+import About from '../sections/About.astro';
+import Journey from '../sections/Journey.astro';
+import WhatIDo from '../sections/WhatIDo.astro';
+import Experience from '../sections/Experience.astro';
+import StuckPayment from '../sections/StuckPayment.astro';
+import Projects from '../sections/Projects.astro';
+import Skills from '../sections/Skills.astro';
+import Education from '../sections/Education.astro';
+import Contact from '../sections/Contact.astro';
 ---
 
 <Base>
-  <main></main>
+  <Navbar />
+  <main>
+    <Hero />
+    <About />
+    <Journey />
+    <WhatIDo />
+    <Experience />
+    <StuckPayment />
+    <Projects />
+    <Skills />
+    <Education />
+  </main>
+  <Contact />
 </Base>
