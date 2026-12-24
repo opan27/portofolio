@@ -1,5 +1,96 @@
 ---
-// Placeholder, diisi di T-15.
+// Education: UNDIRA, SMK, lalu kartu mengajar DevOps (CONTENT §9).
+import { education as e } from '../data/education';
+const t = e.teaching;
 ---
 
-<section id="education"></section>
+<section id="education" class="container edu">
+  <h2 class="h2">{e.title}</h2>
+  <div class="schools">
+    {
+      e.schools.map((s) => (
+        <div class="school">
+          <h3>{s.name}</h3>
+          <p>{s.program}</p>
+          <p class="period">{s.period}</p>
+          <p class="note">{s.text}</p>
+        </div>
+      ))
+    }
+  </div>
+  <div class="teach">
+    <img src={t.photo.src} alt={t.photo.alt} width="684" height="513" loading="lazy" decoding="async" />
+    <div class="teach-text">
+      <h3>{t.title}</h3>
+      <p class="meta">{t.meta}</p>
+      <p class="desc">{t.text}</p>
+      <a href={t.link.href}>{t.link.text}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .edu {
+    padding-bottom: var(--section-gap);
+  }
+  .schools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px 64px;
+  }
+  .school {
+    flex: 1 1 380px;
+    min-width: 0;
+    border-top: var(--line-section) solid var(--ink);
+    padding-top: 20px;
+  }
+  h3 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  p {
+    margin: 0;
+  }
+  .period {
+    margin-bottom: 14px;
+  }
+  .note {
+    max-width: 48ch;
+  }
+  .teach {
+    margin-top: 40px;
+    background: var(--mint);
+    border-radius: var(--r-panel);
+    padding: clamp(20px, 2.2vw, 26px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 36px;
+    align-items: center;
+  }
+  img {
+    display: block;
+    flex: 1 1 270px;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--r-icon);
+  }
+  .teach-text {
+    flex: 14 1 420px;
+    min-width: 0;
+  }
+  .meta {
+    margin-bottom: 12px;
+  }
+  .desc {
+    margin-bottom: 8px;
+    max-width: 66ch;
+  }
+  .teach-text a {
+    font-weight: 600;
+    display: inline-block;
+    padding: 10px 0;
+  }
+</style>

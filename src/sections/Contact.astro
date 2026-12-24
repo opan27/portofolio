@@ -1,5 +1,60 @@
 ---
-// Placeholder, diisi di T-15.
+// Footer kontak: ajakan di kiri, tiga ikon di kanan (CONTENT §10, PRD §4.5).
+import IconLink from '../components/IconLink.astro';
+import { contact, site } from '../data/site';
+import envelope from '@fortawesome/fontawesome-free/svgs/solid/envelope.svg?raw';
+import linkedin from '@fortawesome/fontawesome-free/svgs/brands/linkedin-in.svg?raw';
+import github from '@fortawesome/fontawesome-free/svgs/brands/github.svg?raw';
+
+const icons = [
+  { label: 'Email', href: `mailto:${site.email}`, svg: envelope },
+  { label: 'LinkedIn', href: site.linkedin, svg: linkedin },
+  { label: 'GitHub', href: site.github, svg: github },
+];
+// Spasi tak terputus sebelum kata terakhir supaya "up?" tidak sendirian di baris baru
+const title = contact.title.replace(/ (\S+)$/, '\u00a0$1');
 ---
 
-<footer id="contact"></footer>
+<footer id="contact" class="contact">
+  <div class="container inner">
+    <div class="text">
+      <h2 class="h2">{title}</h2>
+      <p>{contact.text}</p>
+    </div>
+    <div class="icons">
+      {icons.map((i) => <IconLink href={i.href} label={i.label} svg={i.svg} />)}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    background: var(--blue);
+    color: var(--white);
+  }
+  .inner {
+    padding-top: clamp(52px, 7vw, 80px);
+    padding-bottom: clamp(52px, 7vw, 80px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .text {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+  .h2 {
+    margin-bottom: 16px;
+  }
+  p {
+    margin: 0;
+    max-width: 46ch;
+  }
+  .icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

@@ -1,5 +1,60 @@
 ---
-// Placeholder, diisi di T-15.
+// Skills: yang dikuasai di kiri, yang sedang dipelajari di kanan (CONTENT §8).
+import { skills } from '../data/skills';
 ---
 
-<section id="skills"></section>
+<section id="skills" class="container skills">
+  <h2 class="h2">{skills.title}</h2>
+  <div class="cols">
+    <div class="col main">
+      <h3>{skills.handsOn.title}</h3>
+      <dl>
+        {skills.handsOn.groups.map((g) => <div><dt>{g.name}</dt><dd>{g.items}</dd></div>)}
+      </dl>
+    </div>
+    <div class="col learning">
+      <h3>{skills.learning.title}</h3>
+      <ul class="list">{skills.learning.items.map((it) => <li>{it}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills {
+    padding-top: var(--section-gap);
+    padding-bottom: var(--section-gap);
+  }
+  .cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 64px;
+  }
+  .col {
+    min-width: 0;
+    padding-top: 20px;
+  }
+  .main {
+    flex: 1.6 1 420px;
+    border-top: var(--line-section) solid var(--ink);
+  }
+  .learning {
+    flex: 1 1 280px;
+    border-top: var(--line-section) dashed var(--ink);
+  }
+  h3 {
+    margin: 0 0 20px;
+    font-size: 22px;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 24px 40px;
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0;
+  }
+</style>

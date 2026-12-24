@@ -1,0 +1,36 @@
+---
+// Tombol ikon bulat-kotak untuk Contact. Ikon = SVG Font Awesome Free yang ditanam inline.
+interface Props {
+  href: string;
+  label: string;
+  svg: string;
+}
+const { href, label, svg } = Astro.props;
+// Buang komentar lisensi dan tambahkan atribut ukuran + aria-hidden
+const icon = svg.replace(/<!--[\s\S]*?-->/g, '').replace('<svg ', '<svg aria-hidden="true" width="24" height="24" ');
+---
+
+<a href={href} class="ic" aria-label={label} title={label} set:html={icon} />
+
+<style>
+  .ic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border: var(--line) solid var(--white);
+    border-radius: var(--r-icon);
+    color: var(--white);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .ic:hover {
+    background: var(--white);
+    color: var(--blue);
+  }
+  .ic:focus-visible {
+    outline-color: var(--yellow);
+  }
+</style>
