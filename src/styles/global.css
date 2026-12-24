@@ -43,7 +43,8 @@ video:focus-visible {
 
 /* Wadah isi: lebar 1160 px, tepi 24 px */
 .container {
-  max-width: var(--content);
+  /* Lebar isi 1160 px di luar tepi, sama seperti referensi */
+  max-width: calc(var(--content) + 2 * var(--edge));
   margin: 0 auto;
   padding-left: var(--edge);
   padding-right: var(--edge);
