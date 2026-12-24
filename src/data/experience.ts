@@ -36,19 +36,19 @@ export const stuckPayment = {
     'Sometimes a customer’s bank approves a payment, but it gets stuck at the switch and the receiving side never gets the money. It is called a suspect transaction. This is what I do when one turns up.',
   steps: [
     {
-      title: 'Check how big it is.',
+      title: 'Check how big it is',
       text: 'It often starts with a merchant asking about one payment. I check whether many others have the same status, and keep monitoring.',
     },
     {
-      title: 'Find which side it is on.',
+      title: 'Find which side it is on',
       text: 'I confirm with our internal team and with the switching partner, and make sure the connection between us is still up.',
     },
     {
-      title: 'Settle the payments.',
+      title: 'Settle the payments',
       text: 'Once we know whether the problem is internal or external, I ask for the data on the suspect transactions and run callbacks for them.',
     },
     {
-      title: 'Write it down.',
+      title: 'Write it down',
       text: 'After the shift, I record what happened in the incident archive and the handover document, so the next person knows where things stand.',
     },
   ],
