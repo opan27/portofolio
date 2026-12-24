@@ -23,7 +23,7 @@ export const whatIDo = {
     {
       title: 'Software development',
       items: [
-        'Backend with Node.js and Java',
+        'Backend with Node.js and Python',
         'REST API development and integration',
         'Database design and management',
         'Web and mobile applications',

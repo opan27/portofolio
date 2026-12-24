@@ -8,7 +8,7 @@ export const skills = {
       { name: 'Networking', items: 'TCP/IP, VPN, IPSec, virtualization' },
       { name: 'Containers', items: 'Docker, Docker Compose, Portainer, Kubernetes (Minikube)' },
       { name: 'Monitoring', items: 'Grafana, Kibana' },
-      { name: 'Backend', items: 'JavaScript, Node.js, Express.js, Java, Spring Boot, Python' },
+      { name: 'Backend', items: 'JavaScript, Node.js, Express.js, Python' },
       { name: 'Database and cache', items: 'MySQL, Redis' },
       { name: 'Mobile and AI', items: 'Flutter, React Native (Expo), YOLO' },
     ],
