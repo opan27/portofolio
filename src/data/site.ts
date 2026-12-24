@@ -4,7 +4,7 @@ export const asset = (path: string) => `${base}${path}`;
 
 // Metadata, navigasi, About, Contact, dan halaman 404, dari docs/CONTENT.md §0, §1, §3, §10, §11.
 export const site = {
-  title: 'Muhammad Taufan, IT Operations',
+  title: 'Portofolio Taufan',
   description:
     'IT operations at a fintech company, going deeper into cloud and DevOps. Projects, experience, and how I work.',
   email: 'opancoganjp1@gmail.com',
