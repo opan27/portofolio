@@ -1,0 +1,75 @@
+# Build dan deploy situs ke GitHub Pages (PRD §7.1).
+# Push ke main = check + build + deploy. Pull request = check + build saja.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Tombol "Run workflow" di tab Actions untuk deploy manual
+  workflow_dispatch:
+
+# Default seminimal mungkin: hanya boleh membaca isi repo.
+permissions:
+  contents: read
+
+# Satu deploy dalam satu waktu. Deploy yang sedang jalan tidak dibatalkan,
+# supaya Pages tidak tertinggal di tengah jalan.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v7
+
+      # Versi Node dibaca dari .nvmrc supaya sama dengan di laptop.
+      # cache: npm menyimpan unduhan paket supaya build berikutnya lebih cepat.
+      - name: Pasang Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # npm ci memasang persis sesuai package-lock.json (bukan versi terbaru).
+      - name: Pasang dependency
+        run: npm ci
+
+      # Gagal di sini kalau ada error tipe atau error template Astro.
+      - name: Cek kode
+        run: npm run check
+
+      - name: Build situs
+        run: npm run build
+
+      # Hasil build (dist/) dibungkus jadi artifact untuk job deploy.
+      # Di pull request langkah ini dilewati karena tidak ada yang di-deploy.
+      - name: Upload hasil build
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    # Hanya jalan dari branch main, bukan dari pull request.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    # Izin menulis ke Pages hanya diberikan ke job ini.
+    # id-token dipakai deploy-pages untuk membuktikan identitas workflow ke GitHub.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Siapkan GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Deploy ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
