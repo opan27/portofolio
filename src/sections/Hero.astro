@@ -94,22 +94,25 @@ import { site } from '../data/site';
     flex: 2 1 560px;
     min-width: 0;
   }
-  /* HP: seperti ID card, nama lalu foto lalu tagline, semua di tengah */
+  /* HP: nama di kiri, lalu foto dan tagline di tengah */
   @media (max-width: 601px) {
     .head {
       flex-direction: column;
       flex-wrap: nowrap;
       gap: 24px;
-      text-align: center;
     }
     .name {
       display: contents;
     }
     h1 {
+      align-self: flex-start;
       margin: 0;
     }
     .tagline {
       order: 1;
+      font-weight: 800;
+      font-stretch: 112%;
+      letter-spacing: -0.03em;
     }
   }
 </style>
