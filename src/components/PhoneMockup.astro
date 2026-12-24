@@ -1,0 +1,87 @@
+---
+// Tiga mockup HP yang mengecil bersama (DESIGN §4). Semua ukuran = var(--u) x angka dasar,
+// jadi ketiganya selalu terlihat utuh tanpa perlu digeser.
+import type { Screen } from '../data/projects';
+
+interface Props {
+  label: string;
+  screens: Screen[];
+  width: number;
+  height: number;
+}
+const { label, screens, width, height } = Astro.props;
+---
+
+<div role="group" aria-label={label} class="phones">
+  <div class="row">
+    {
+      screens.map((s, i) => (
+        <div class:list={['phone', 'mv', 'float', `f${i + 1}`, { mid: i === 1 }]}>
+          <span aria-hidden="true" class="side s1" />
+          <span aria-hidden="true" class="side s2" />
+          <span aria-hidden="true" class="cam" />
+          <img src={s.src} alt={s.alt} width={width} height={height} loading="lazy" decoding="async" />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .phones {
+    flex: 1 1 620px;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .row {
+    --u: min(1px, calc(100cqw / 624));
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: calc(var(--u) * 20);
+    padding: calc(var(--u) * 4) calc(var(--u) * 10) calc(var(--u) * 48);
+  }
+  .phone {
+    position: relative;
+    flex: 0 0 calc(var(--u) * 188);
+    margin-top: calc(var(--u) * 36);
+    padding: calc(var(--u) * 6);
+    background: var(--phone);
+    border-radius: calc(var(--u) * 30);
+    box-shadow: 0 calc(var(--u) * 18) calc(var(--u) * 32) rgba(16, 48, 43, 0.28);
+  }
+  .phone.mid {
+    margin-top: 0;
+  }
+  .side {
+    position: absolute;
+    right: calc(var(--u) * -3);
+    width: calc(var(--u) * 3);
+    background: var(--phone-btn);
+    border-radius: 0 calc(var(--u) * 2) calc(var(--u) * 2) 0;
+  }
+  .s1 {
+    top: 19%;
+    height: calc(var(--u) * 42);
+  }
+  .s2 {
+    top: 33%;
+    height: calc(var(--u) * 26);
+  }
+  .cam {
+    position: absolute;
+    top: calc(var(--u) * 13);
+    left: 50%;
+    width: calc(var(--u) * 9);
+    height: calc(var(--u) * 9);
+    margin-left: calc(var(--u) * -4);
+    border-radius: 50%;
+    background: var(--phone);
+  }
+  img {
+    display: block;
+    width: calc(var(--u) * 176);
+    height: calc(var(--u) * 381);
+    border-radius: calc(var(--u) * 24);
+  }
+</style>

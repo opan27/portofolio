@@ -1,0 +1,89 @@
+---
+// Project NutriScan (PRD §4.4, CONTENT §7). Video tidak autoplay.
+import PhoneMockup from './PhoneMockup.astro';
+import { nutriscan as n } from '../data/projects';
+---
+
+<article>
+  <div class="top">
+    <div class="text">
+      <h3 class="project-title">{n.name}</h3>
+      {n.paragraphs.map((p, i) => <p class:list={{ last: i === n.paragraphs.length - 1 }}>{p}</p>)}
+      <dl class="stats">
+        {n.stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+      </dl>
+      <p class="small stack">{n.stack}</p>
+      <div class="links">{n.links.map((l) => <a href={l.href}>{l.text}</a>)}</div>
+    </div>
+    <PhoneMockup label={n.screensLabel} screens={n.screens} width={588} height={1274} />
+  </div>
+  <div class="more">
+    <div class="side">
+      <div class="containers">
+        <p class="ct-title">{n.containers.title}</p>
+        <div class="boxes">
+          {n.containers.items.map((c) => <div class="box" style={`--bg: ${c.bg}; --fg: ${c.fg}`}><strong>{c.name}</strong><span class="small">{c.detail}</span></div>)}
+        </div>
+      </div>
+      <div class="article">
+        <div class="art-main">
+          <h4>{n.article.heading}</h4>
+          <p lang="id" class="art-title">{n.article.title}</p>
+          <p class="small journal">{n.article.journal}</p>
+        </div>
+        <div class="art-status">
+          <p><strong class="badge">{n.article.status}</strong></p>
+          <p class="small">{n.article.note}</p>
+        </div>
+      </div>
+    </div>
+    <video controls muted playsinline preload="metadata" poster={n.video.poster} src={n.video.src} aria-label={n.video.label} width="576" height="1024"></video>
+  </div>
+  <div class="story">
+    <h4>{n.story.title}</h4>
+    <p>{n.story.text}</p>
+  </div>
+</article>
+
+<style>
+  .top { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; }
+  .text { flex: 1 1 300px; min-width: 0; }
+  .text > p { margin: 0 0 16px; }
+  .text > p.last { margin-bottom: 24px; }
+  .text > p.stack { margin-bottom: 12px; }
+  .stats { margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 16px 28px; }
+  .stats > div { flex: 1 1 130px; }
+  dt { font-size: var(--fs-small); }
+  dd { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; }
+  .links { display: flex; flex-wrap: wrap; column-gap: 24px; }
+  .links a { font-weight: 600; display: inline-block; padding: 10px 0; }
+  .more { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+  .side { flex: 1 1 600px; min-width: 0; }
+  .containers { border: var(--line) dashed var(--ink); border-radius: var(--r-panel); padding: 20px; }
+  .ct-title { margin: 0 0 14px; font-weight: 600; }
+  .boxes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .box { flex: 1 1 125px; border-radius: 16px; padding: 16px; background: var(--bg); color: var(--fg); }
+  .box strong { display: block; font-size: 20px; }
+  .article {
+    margin-top: 20px; background: var(--white); border-radius: var(--r-panel);
+    padding: clamp(22px, 3vw, 34px); display: flex; flex-wrap: wrap; gap: 18px 48px; align-items: center;
+  }
+  .art-main { flex: 2.4 1 420px; min-width: 0; }
+  h4 { margin: 0 0 10px; font-size: 18px; font-weight: 600; }
+  .art-title { margin: 0; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; }
+  .journal { margin: 10px 0 0; }
+  .art-status { flex: 1 1 200px; min-width: 0; }
+  .art-status p { margin: 0 0 8px; }
+  .art-status p:last-child { margin: 0; }
+  .badge { display: inline-block; background: var(--yellow); border-radius: var(--r-pill); padding: 6px 18px; }
+  video {
+    display: block; flex: 0 0 auto; width: 262px; height: auto; aspect-ratio: 9 / 16;
+    object-fit: cover; border-radius: var(--r-panel); background: var(--ink);
+  }
+  .story {
+    margin-top: 20px; background: var(--white); border-radius: var(--r-panel);
+    padding: clamp(22px, 3vw, 34px); display: flex; flex-wrap: wrap; gap: 12px 48px;
+  }
+  .story h4 { flex: 1 1 260px; min-width: 0; margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700; }
+  .story p { flex: 2 1 420px; min-width: 0; margin: 0; max-width: 60ch; }
+</style>

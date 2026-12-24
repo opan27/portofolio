@@ -1,5 +1,24 @@
 ---
-// Placeholder, diisi di T-14.
+// Projects: latar mint, NutriScan lalu Dompi (PRD §4.4).
+import NutriScanProject from '../components/NutriScanProject.astro';
+import DompiProject from '../components/DompiProject.astro';
+import { projectsTitle } from '../data/projects';
 ---
 
-<section id="projects"></section>
+<section id="projects" class="projects">
+  <div class="container inner">
+    <h2 class="h2">{projectsTitle}</h2>
+    <NutriScanProject />
+    <DompiProject />
+  </div>
+</section>
+
+<style>
+  .projects {
+    background: var(--mint);
+  }
+  .inner {
+    padding-top: var(--section-gap);
+    padding-bottom: var(--section-gap);
+  }
+</style>
