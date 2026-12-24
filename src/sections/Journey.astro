@@ -21,6 +21,9 @@ const now = journey[start]!;
           data-text={j.text}
           style={`--h: ${176 + i * 44}px; --bg: ${j.bg}; --fg: ${j.fg}`}
         >
+          <svg class="chevron" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
           <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d={j.icon} />
           </svg>
@@ -86,6 +89,9 @@ const now = journey[start]!;
   .step svg {
     flex: none;
   }
+  .step .chevron {
+    display: none;
+  }
   .label {
     min-width: 0;
   }
@@ -112,6 +118,9 @@ const now = journey[start]!;
     flex-wrap: wrap;
     gap: 10px 48px;
   }
+  .detail[hidden] {
+    display: none;
+  }
   .who {
     flex: 1 1 240px;
     min-width: 0;
@@ -136,6 +145,31 @@ const now = journey[start]!;
       align-items: center;
       height: auto;
       padding: 14px 18px;
+    }
+    .label {
+      flex: 1;
+    }
+    /* Di HP kotak detail dipindah ke bawah pekerjaan yang diketuk (scripts/journey.ts) */
+    .step .chevron {
+      display: block;
+    }
+    .step[aria-expanded='true'] .chevron {
+      transform: rotate(180deg);
+    }
+    .detail {
+      margin: 6px 0 10px;
+      padding: 18px;
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+    .who,
+    .detail p {
+      flex: none;
+    }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .step .chevron {
+      transition: transform 0.2s ease;
     }
   }
 </style>
