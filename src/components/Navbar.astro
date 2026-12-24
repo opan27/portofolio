@@ -1,5 +1,155 @@
 ---
-// Placeholder, diisi di T-11.
+// Navbar pill melayang (PRD §4.1). Tanpa JS: semua link tetap tampil dan berfungsi.
+import { nav } from '../data/site';
 ---
 
-<header></header>
+<header class="bar" data-navbar>
+  <div class="pill">
+    <a href="#top" class="brand" data-close>{nav.logo}</a>
+    <nav aria-label="Main menu" class="links">
+      {nav.links.map((l) => <a href={`#${l.id}`} class="lk" data-spy={l.id}>{l.label}</a>)}
+    </nav>
+    <a href={`#${nav.cta.id}`} class="cta" data-close>{nav.cta.label}</a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="phone-menu" aria-label="Open menu">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path class="ic-open" d="M4 8h16M4 16h16"></path>
+        <path class="ic-close" d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+  </div>
+  <nav aria-label="Phone menu" class="sheet" id="phone-menu" hidden>
+    {nav.links.map((l) => <a href={`#${l.id}`} class="lk" data-spy={l.id} data-close>{l.label}</a>)}
+  </nav>
+</header>
+
+<script>
+  import '../scripts/navbar';
+</script>
+
+<style>
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    max-width: calc(var(--content) + 2 * var(--edge));
+    margin: 0 auto;
+    padding: 14px var(--edge) 0;
+    pointer-events: none;
+  }
+  .pill,
+  .sheet {
+    pointer-events: auto;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 8px 8px 24px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+    box-shadow:
+      0 0 0 1px rgba(16, 48, 43, 0.14),
+      0 10px 30px rgba(16, 48, 43, 0.12);
+  }
+  .bar a {
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand {
+    font-weight: 750;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    padding: 8px 0;
+    margin-right: auto;
+  }
+  .links {
+    display: flex;
+    gap: 2px;
+  }
+  .lk {
+    padding: 9px 16px;
+    border-radius: var(--r-pill);
+    font-size: 17px;
+    transition: background-color 0.2s;
+  }
+  .lk:hover {
+    background: var(--mint-hover);
+  }
+  .lk[aria-current='true'] {
+    background: var(--mint-2);
+    font-weight: 600;
+  }
+  .bar .cta {
+    padding: 10px 22px;
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    color: var(--white);
+    font-size: 17px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+  }
+  .bar .cta:hover {
+    background: var(--blue);
+  }
+  .burger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .burger[aria-expanded='true'] .ic-open,
+  .burger[aria-expanded='false'] .ic-close {
+    display: none;
+  }
+  .sheet {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    /* Dengan JS: menu jadi tombol yang membuka daftar */
+    :global(html.js) .links {
+      display: none;
+    }
+    :global(html.js) .burger {
+      display: flex;
+    }
+    :global(html.js) .sheet:not([hidden]) {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: absolute;
+      left: var(--edge);
+      right: var(--edge);
+      top: calc(100% + 8px);
+      padding: 12px;
+      border-radius: 26px;
+      background: var(--white);
+      box-shadow:
+        0 0 0 1px rgba(16, 48, 43, 0.14),
+        0 18px 40px rgba(16, 48, 43, 0.2);
+    }
+    .sheet .lk {
+      padding: 12px 18px;
+      font-size: 19px;
+    }
+    /* Tanpa JS: link turun ke baris kedua di dalam pill */
+    :global(html:not(.js)) .pill {
+      flex-wrap: wrap;
+      border-radius: 26px;
+    }
+    :global(html:not(.js)) .links {
+      order: 3;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+  }
+</style>

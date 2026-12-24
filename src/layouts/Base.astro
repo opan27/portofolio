@@ -20,6 +20,8 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <!-- Tandai bahwa JS jalan, supaya tampilan tanpa JS tetap bisa dipakai -->
+    <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
     <slot />
