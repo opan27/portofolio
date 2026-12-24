@@ -46,5 +46,4 @@ src/
   scripts/     navbar, journey, reconciliation
   styles/      tokens.css, global.css, motion.css
 public/        images, video, CV, favicon, Open Graph image
-docs/          product requirements, content, and design reference
 ```
