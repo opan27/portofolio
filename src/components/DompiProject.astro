@@ -1,5 +1,5 @@
 ---
-// Project Dompi: panel kuning, maskot di tepi atas. TIDAK ada link kode sampai Taufan memberi link repo.
+// Project Dompi: panel kuning, maskot di tepi atas.
 import PhoneMockup from './PhoneMockup.astro';
 import DompiMascot from './DompiMascot.astro';
 import { dompi as d } from '../data/projects';
@@ -11,6 +11,7 @@ import { dompi as d } from '../data/projects';
     <h3 class="project-title">{d.name}</h3>
     {d.paragraphs.map((p) => <p>{p}</p>)}
     <p class="small stack">{d.stack}</p>
+    <div class="links">{d.links.map((l) => <a href={l.href}>{l.text}</a>)}</div>
   </div>
   <PhoneMockup label={d.screensLabel} screens={d.screens} width={780} height={1688} />
 </article>
@@ -35,6 +36,16 @@ import { dompi as d } from '../data/projects';
     margin: 0 0 16px;
   }
   p.stack {
-    margin: 0;
+    margin: 0 0 12px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+  }
+  .links a {
+    display: inline-block;
+    padding: 10px 0;
+    font-weight: 600;
   }
 </style>

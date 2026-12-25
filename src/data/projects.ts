@@ -1,5 +1,4 @@
 // NutriScan dan Dompi, dari docs/CONTENT.md §7.
-// Dompi sengaja TANPA link kode sampai Taufan memberi link repo-nya.
 import { asset } from './site';
 
 export interface Screen {
@@ -73,6 +72,10 @@ export const dompi = {
     'It reads a shopping receipt on the device, splits the items by category, and flags it when the total does not match.',
   ],
   stack: 'Flutter, Riverpod, Drift (SQLite), ML Kit',
+  links: [
+    { text: 'View code', href: 'https://github.com/opan27/dompetku' },
+    { text: 'Download for Android', href: 'https://github.com/opan27/dompetku/releases/latest' },
+  ],
   mascotLabel: 'Dompi, the app mascot, waving',
   screensLabel: 'Dompi screens',
   screens: [
